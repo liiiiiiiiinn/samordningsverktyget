@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="sv"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Vem kontaktar jag? – Helsingborgs stad</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif;background:#f5f5f3;color:#1a1a1a}
+.page{max-width:960px;margin:0 auto;padding:2rem 1.5rem 4rem}
+:root{--h:#005B99;--hl:#E6F1FB;--hd:#003F6B;--bd:#e2e2e0;--bv:#b0b0ad;--bg:#fff;--bg2:#f5f5f3;--tx:#1a1a1a;--t2:#6b6b68;--r:10px;--rl:14px}
+.hdr{padding:1.75rem 0 1.25rem;border-bottom:1px solid var(--bd);margin-bottom:1.75rem}
+.hdr h1{font-size:22px;font-weight:600;color:var(--tx);margin-bottom:3px}
+.hdr p{font-size:13px;color:var(--t2)}
+.tabs{display:flex;gap:4px;margin-top:1rem}
+.tab{padding:7px 18px;font-size:13px;border:1px solid var(--bd);border-radius:var(--r);background:transparent;cursor:pointer;color:var(--t2);font-family:inherit}
+.tab.on{background:var(--h);color:#fff;border-color:var(--h)}
+.sw{position:relative;margin-bottom:1rem}
+.sw input{width:100%;padding:9px 12px 9px 36px;font-size:14px;border:1px solid var(--bd);border-radius:var(--r);background:var(--bg);color:var(--tx);font-family:inherit;outline:none}
+.sw input:focus{border-color:var(--h)}
+.si{position:absolute;left:11px;top:50%;transform:translateY(-50%);color:var(--t2);font-size:15px;pointer-events:none}
+.filt{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:1.5rem}
+.fb{padding:5px 13px;font-size:12px;border:1px solid var(--bd);border-radius:20px;background:transparent;cursor:pointer;color:var(--t2);white-space:nowrap;font-family:inherit}
+.fb.on{background:var(--bg);color:var(--tx);border-color:var(--bv);font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media(max-width:640px){.grid{grid-template-columns:1fr}}
+@media(max-width:800px) and (min-width:641px){.grid{grid-template-columns:repeat(2,1fr)}}
+.card{background:var(--bg);border:1px solid var(--bd);border-radius:var(--rl);padding:1.1rem;cursor:pointer;transition:border-color .15s,transform .15s,box-shadow .15s;display:flex;flex-direction:column;gap:9px}
+.card:hover{border-color:var(--bv);transform:translateY(-2px);box-shadow:0 4px 16px rgba(0,0,0,.07)}
+.ctop{display:flex;align-items:flex-start;gap:10px}
+.ico{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0}
+.ctitle{font-size:14px;font-weight:600;color:var(--tx);line-height:1.3;padding-top:2px}
+.cdesc{font-size:13px;color:var(--t2);line-height:1.55;flex:1}
+.bdg{display:inline-block;padding:3px 9px;font-size:11px;border-radius:20px;font-weight:600}
+.bmore{margin-top:auto;padding:6px 13px;font-size:12px;border:1px solid var(--bd);border-radius:var(--r);background:transparent;cursor:pointer;color:var(--h);align-self:flex-start;font-family:inherit}
+.bmore:hover{background:var(--hl)}
+.det{background:var(--bg);border:1px solid var(--bd);border-radius:var(--rl);padding:1.75rem;animation:fi .2s ease}
+@keyframes fi{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+.dtop{display:flex;gap:14px;align-items:flex-start;margin-bottom:1.1rem}
+.dico{width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:24px;flex-shrink:0}
+.dtitle{font-size:20px;font-weight:600;color:var(--tx);margin-bottom:5px}
+.ddesc{font-size:14px;color:var(--t2);line-height:1.65;margin-bottom:1.4rem}
+.sl{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--t2);margin-bottom:9px}
+.ck{list-style:none;display:flex;flex-direction:column;gap:7px;margin-bottom:1.4rem}
+.ck li{display:flex;gap:9px;font-size:13.5px;color:var(--tx);line-height:1.45}
+.ck li:before{content:"\2713";color:var(--h);font-weight:700;flex-shrink:0;width:14px}
+.sk{list-style:none;display:flex;flex-direction:column;gap:7px;margin-bottom:1.4rem}
+.sk li{font-size:13.5px;color:var(--t2);padding-left:16px;position:relative;line-height:1.45}
+.sk li:before{content:"\2192";position:absolute;left:0}
+.cb{background:var(--bg2);border-radius:var(--r);padding:13px 16px;display:flex;flex-direction:column;gap:8px;margin-bottom:1.4rem}
+.cr{display:flex;gap:10px;align-items:center;font-size:13px}
+.cl{color:var(--t2);min-width:64px;font-weight:500}
+.cv a{color:var(--h);text-decoration:none}
+.cv a:hover{text-decoration:underline}
+.bb{padding:7px 15px;font-size:13px;border:1px solid var(--bd);border-radius:var(--r);background:transparent;cursor:pointer;color:var(--t2);margin-bottom:1.4rem;display:inline-flex;align-items:center;gap:6px;font-family:inherit}
+.bb:hover{background:var(--bg2)}
+.empty{text-align:center;padding:3rem;color:var(--t2);font-size:14px}
+.hero{background:var(--hl);border-radius:var(--rl);padding:1.4rem 1.5rem;margin-bottom:1.75rem;display:flex;justify-content:space-between;align-items:center;gap:14px}
+.ht{font-size:13.5px;color:#334155;line-height:1.6}
+.ht strong{color:var(--tx);font-weight:600}
+.bh{padding:8px 18px;font-size:13px;border:none;border-radius:var(--r);background:var(--h);color:#fff;cursor:pointer;white-space:nowrap;flex-shrink:0;font-family:inherit;font-weight:500}
+.bh:hover{background:var(--hd)}
+.fw{max-width:640px;margin:0 auto;padding-top:2rem}
+.pb{display:flex;gap:6px;margin-bottom:1.75rem;align-items:center}
+.ps{height:4px;flex:1;border-radius:2px;background:#e2e2e0}
+.ps.done{background:var(--h)}.ps.act{background:var(--h);opacity:.45}
+.pl{font-size:12px;color:var(--t2);white-space:nowrap}
+.fq{font-size:18px;font-weight:600;color:var(--tx);margin-bottom:7px;line-height:1.35}
+.fs{font-size:13px;color:var(--t2);margin-bottom:1rem;line-height:1.55}
+.mh{display:inline-flex;align-items:center;gap:5px;font-size:12px;color:var(--h);background:var(--hl);border-radius:var(--r);padding:4px 10px;margin-bottom:1rem}
+.fop{display:flex;flex-direction:column;gap:10px;margin-bottom:1.5rem;padding-top:12px}
+.fo{padding:16px 16px;min-height:54px;border:1px solid var(--bd);border-radius:var(--rl);background:var(--bg);cursor:pointer;text-align:left;font-size:14px;color:var(--tx);line-height:1.4;display:flex;align-items:center;gap:13px;width:100%;font-family:inherit}
+.fo > *{pointer-events:none}
+.fo:hover{border-color:var(--h);background:var(--hl)}
+.fo.on{border-color:var(--h);background:var(--hl);font-weight:600}
+.fi{font-size:19px;width:28px;text-align:center;flex-shrink:0}
+.ft{flex:1;text-align:left}
+.fc{width:18px;height:18px;border-radius:4px;border:1px solid var(--bd);background:var(--bg);margin-left:auto;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700}
+.fo.on .fc{background:var(--h);border-color:var(--h);color:#fff}
+.fr{width:18px;height:18px;border-radius:50%;border:1.5px solid var(--bd);background:var(--bg);margin-left:auto;flex-shrink:0}
+.fo.on .fr{border-color:var(--h);border-width:2px;background:var(--h)}
+.fnv{display:flex;justify-content:space-between;align-items:center;padding-top:4px}
+.bp{padding:9px 22px;font-size:13px;border:none;border-radius:var(--r);background:var(--h);color:#fff;cursor:pointer;font-family:inherit;font-weight:500}
+.bp:hover{background:var(--hd)}.bp:disabled{opacity:.35;cursor:not-allowed}
+.bs{padding:8px 15px;font-size:13px;border:1px solid var(--bd);border-radius:var(--r);background:transparent;color:var(--t2);cursor:pointer;font-family:inherit}
+.bs:hover{background:var(--bg2)}
+.rh{margin-bottom:1.25rem}
+.rh h2{font-size:18px;font-weight:600;color:var(--tx);margin-bottom:4px}
+.rh p{font-size:13px;color:var(--t2);line-height:1.5}
+.chs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:1.5rem}
+.ch{padding:4px 11px;font-size:12px;border-radius:20px;background:var(--bg);color:var(--t2);border:1px solid var(--bd)}
+.rc{background:var(--bg);border:1px solid var(--bd);border-radius:var(--rl);padding:1.25rem 1.4rem;margin-bottom:10px;animation:fi .25s ease;cursor:pointer;transition:border-color .15s,box-shadow .15s}
+.rc:hover{border-color:var(--bv);box-shadow:0 3px 12px rgba(0,0,0,.06)}
+.rt{display:flex;gap:10px;align-items:center;margin-bottom:9px}
+.rn{font-size:15px;font-weight:600;color:var(--tx)}
+.rw{font-size:13px;color:#334155;background:var(--hl);border-radius:var(--r);padding:9px 13px;margin-bottom:10px;line-height:1.55;border-left:3px solid var(--h)}
+.rco{font-size:13px;color:var(--t2);display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.rco a{color:var(--h);text-decoration:none}
+.rco a:hover{text-decoration:underline}
+.ra{display:flex;gap:8px;flex-wrap:wrap;margin-top:1.5rem}
+</style></head><body>
+<div class="page">
+<div class="hdr"><h1>Vem kontaktar jag?</h1>
+<p>Stödfunktioner på Helsingborgs stad — Stadsledningsförvaltningen</p>
+<div class="tabs"><button type="button" class="tab on" id="t0">Översikt</button>
+<button type="button" class="tab" id="t1">Hitta rätt</button></div></div>
+<div id="OP"><div class="hero"><div class="ht"><strong>Vet du inte var du ska börja?</strong><br>Svara på fyra korta frågor och få en personlig rekommendation.</div>
+<button type="button" class="bh" id="bhero">Hitta rätt &rarr;</button></div>
+<div class="sw"><span class="si">&#9906;</span><input type="text" id="SI" placeholder="Sök funktion, ämne eller situation..."></div>
+<div class="filt" id="FILT"></div><div id="CA"></div></div>
+<div id="FP" style="display:none"><div class="fw" id="FC"></div></div>
+</div>
+<script>
+
+var CC={
+  "juridik-dataskydd":{bg:"#EDE9FE",tx:"#4C1D95"},
+  "it-digitalisering":{bg:"#DCFCE7",tx:"#14532D"},
+  "hr":{bg:"#FEF3C7",tx:"#78350F"},
+  "inkop":{bg:"#FFEDD5",tx:"#7C2D12"},
+  "kommunikation":{bg:"#FCE7F3",tx:"#831843"},
+  "invanarinivolvering":{bg:"#E0F2FE",tx:"#075985"},
+  "kontaktcenter":{bg:"#FEF9C3",tx:"#713F12"}
+};
+var IB={
+  "juridik-dataskydd":"#EDE9FE","it-digitalisering":"#DCFCE7",
+  "hr":"#FEF3C7","inkop":"#FFEDD5","kommunikation":"#FCE7F3",
+  "invanarinivolvering":"#E0F2FE","kontaktcenter":"#FEF9C3"
+};
+
+
+var FNS=[
+{id:"dataskyddssamordnare",name:"Dataskyddssamordnare",icon:"\uD83D\uDD10",cat:"juridik-dataskydd",catLabel:"Juridik & Dataskydd",
+shortDesc:"St\u00F6d i dataskyddsfr\u00E5gor och personuppgiftsbehandlingar inom f\u00F6rvaltningen.",
+fullDesc:"Dataskyddssamordnaren ansvarar f\u00F6r allt som r\u00F6r personuppgiftsbehandlingar f\u00F6r f\u00F6rvaltningen. De ger r\u00E5dgivning, sk\u00F6ter f\u00F6rvaltningens register \u00F6ver personuppgiftsbehandlingar, organiserar dataskyddsarbetet och hanterar personuppgiftsincidenter.",
+when:["Du ska behandla personuppgifter i ett nytt system eller en ny process","Du \u00E4r os\u00E4ker p\u00E5 om en aktivitet kr\u00E4ver en DPIA","Det har intr\u00E4ffat en personuppgiftsincident","Du ska skriva ett personuppgiftsbitr\u00E4desavtal","Du beh\u00F6ver f\u00F6rst\u00E5 vad som g\u00E4ller f\u00F6r ett projekt som ber\u00F6r persondata"],
+sit:["Nytt digitalt system som hanterar brukares eller anst\u00E4lldas personuppgifter","Projekt som involverar kamerabevakning, sensorer eller AI som behandlar persondata","Os\u00E4kerhet om samarbete med extern part kr\u00E4ver DPA-avtal"],
+contact:{url:"https://intranat.helsingborg.se/joa/kontakt/",urlLabel:"Till intran\u00E4tsidan"},
+tags:["DPIA","GDPR","personuppgifter","dataskydd","incident"]},
+
+{id:"dataskyddsombudet",name:"Dataskyddsombudet (DSO)",icon:"\uD83D\uDEE1\uFE0F",cat:"juridik-dataskydd",catLabel:"Juridik & Dataskydd",
+shortDesc:"Oberoende granskning av stadens dataskyddsarbete och slutlig bed\u00F6mning av DPIA.",
+fullDesc:"Dataskyddsombudet (DSO) \u00F6vervakar att staden och f\u00F6rvaltningarna f\u00F6ljer dataskyddsf\u00F6rordningen. DSO granskar stadens dataskyddsarbete och ska r\u00E5dfr\u00E5gas vid och g\u00F6ra en slutlig helhetsbedömning av DPIA.",
+when:["En DPIA ska slutf\u00F6ras och beh\u00F6ver DSO:s formella granskning","Du har en komplex dataskyddsfr\u00E5ga som inte samordnaren kan besvara","En allvarlig incident kan beh\u00F6va anm\u00E4las till IMY"],
+sit:["Avsluta en DPIA-process \u2013 DSO skriver den slutliga bed\u00F6mningen","Stor upphandling av system med k\u00E4nsliga personuppgifter"],
+contact:{url:"https://intranat.helsingborg.se/joa/behandling-av-personuppgifter/konsekvensbedomning/",urlLabel:"Till intran\u00E4tsidan"},
+tags:["DSO","dataskyddsombud","DPIA","IMY","granskning"]},
+
+{id:"stadsjuridik",name:"Stadsjuridik",icon:"\u2696\uFE0F",cat:"juridik-dataskydd",catLabel:"Juridik & Dataskydd",
+shortDesc:"Stadens centrala juridiska st\u00F6d inom kommunalr\u00E4tt, avtal, upphandling och offentlighet.",
+fullDesc:"Stadsjuridiska enheten \u00E4r stadens centrala juridiska st\u00F6d till n\u00E4mnder, f\u00F6rvaltningar och kommunala bolag. F\u00F6r fr\u00E5gor specifika f\u00F6r en viss f\u00F6rvaltning, kontakta i f\u00F6rsta hand jurist p\u00E5 den ber\u00F6rda f\u00F6rvaltningen.",
+when:["Du har en stads\u00F6vergripande juridisk fr\u00E5ga","Du beh\u00F6ver st\u00F6d i en komplicerad avtalssituation","Fr\u00E5gor om offentlighet, sekretess eller allm\u00E4nna handlingar","Du \u00E4r os\u00E4ker p\u00E5 vilken jurist du ska kontakta"],
+sit:["Sekretessbedömning och fr\u00E5gor om allm\u00E4nna handlingar","Avtalsgranskning f\u00F6r samarbete med extern akt\u00F6r","Fr\u00E5gor om kommunalr\u00E4ttsliga bef\u00F6genheter"],
+contact:{url:"https://intranat.helsingborg.se/joa/kontakt/",urlLabel:"Kontaktuppgifter till stadens jurister"},
+tags:["juridik","avtal","kommunalr\u00E4tt","sekretess","offentlighet"]},
+{id:"forvaltningsjurist",name:"F\u00F6rvaltningsjurist",icon:"📜",cat:"juridik-dataskydd",catLabel:"Juridik & Dataskydd",
+shortDesc:"Juridisk r\u00E5dgivning inom f\u00F6rvaltningens specifika sakomr\u00E5de \u2013 socialr\u00E4tt, skoljuridik, PBL, milj\u00F6r\u00E4tt.",
+fullDesc:"F\u00F6rvaltningsjuristen ger juridisk r\u00E5dgivning inom f\u00F6rvaltningens specifika omr\u00E5de, s\u00E5som socialr\u00E4tt, skoljuridik, plan- och bygglagen och milj\u00F6r\u00E4tt. De f\u00F6rbereder och granskar myndighetsbeslut, hanterar \u00F6verklaganden och agerar ombud i f\u00F6rvaltningsr\u00E4tten. De hanterar \u00E4ven offentlighet och sekretess inom sin f\u00F6rvaltnings specifika omr\u00E5de.",
+when:["Din fr\u00E5ga \u00E4r specifik f\u00F6r en viss f\u00F6rvaltnings verksamhetsomr\u00E5de (t.ex. socialr\u00E4tt eller skoljuridik)","Du beh\u00F6ver st\u00F6d kring ett myndighetsbeslut eller \u00F6verklagande","Fr\u00E5gor om offentlighet och sekretess inom f\u00F6rvaltningens specifika omr\u00E5de","F\u00F6rvaltningsr\u00E4ttsliga fr\u00E5gor som inte \u00E4r stads\u00F6vergripande"],
+sit:["Gr\u00E4nsdragning mellan socialr\u00E4tt och kommunalr\u00E4tt","Sekretesspr\u00F6vning inom en specifik f\u00F6rvaltnings \u00E4renden","Myndighetsbeslut som ska \u00F6verklagas i f\u00F6rvaltningsr\u00E4tten"],
+contact:{url:"https://intranat.helsingborg.se/joa/kontakt/",urlLabel:"Kontaktuppgifter per f\u00F6rvaltning"},
+tags:["f\u00F6rvaltningsjurist","juridik","socialr\u00E4tt","skoljuridik","PBL","milj\u00F6r\u00E4tt","sekretess"]},
+
+{id:"digitaliseringsavdelningen",name:"Digitaliseringsavdelningen",icon:"\uD83D\uDCBB",cat:"it-digitalisering",catLabel:"IT & Digitalisering",
+shortDesc:"Best\u00E4ll och utveckla digitala produkter, tj\u00E4nster och teknisk infrastruktur \u2013 inkl. AI.",
+fullDesc:"Digitaliseringsavdelningen hanterar stadens digitala produkter och tj\u00E4nster \u2013 fr\u00E5n AI-avatarer och lokal AI-infrastruktur till webbtj\u00E4nster och licensavtal. Nya verksamhetsbehov anm\u00E4ls alltid via IT-portalen. AI-ansvarig kopplas automatiskt in om behovet r\u00F6r AI. Specifika AI-fr\u00E5gor? Kontakta AI@helsingborg.se. F\u00F6r support p\u00E5 datorer, skrivare, system och beh\u00F6righeter: ring 042-10 50 50 (07.00\u201317.00), anv\u00E4nd IT-portalen (https:\/\/itportalen.helsingborg.se) eller boka bes\u00F6k p\u00E5 Drottninggatan 14 v\u00E5n 3 (08.00\u201316.00).",
+when:["Du har ett nytt verksamhetsbehov som r\u00F6r IT eller digitala tj\u00E4nster","Du beh\u00F6ver k\u00F6pa in eller drifta teknik (servrar, AI-modeller, h\u00E5rdvara)","Du vill koppla en tj\u00E4nst till stadens licensavtal","Du beh\u00F6ver utveckla en ny e-tj\u00E4nst eller IoT-l\u00F6sning","Du har specifika fr\u00E5gor om AI-verktyg eller AI-l\u00F6sningar"],
+sit:["Projektet beh\u00F6ver k\u00F6ra AI-modeller och kr\u00E4ver teknisk infrastruktur","En ny digital tj\u00E4nst till inv\u00E5nare ska byggas","Fr\u00E5gor om vad som redan finns inom AI i staden"],
+contact:{url:"https://intranat.helsingborg.se/it-och-digitalisering/produkter-och-tjanster/produkter-for-digitalisering/",urlLabel:"IT-portalen \u2013 anm\u00E4l verksamhetsbehov",email:"AI@helsingborg.se",person:"AI-ansvarig (specifika AI-fr\u00E5gor)",support:"Supportcenter: 042-10 50 50 (07.00\u201317.00)",supportUrl:"https://itportalen.helsingborg.se",supportBook:"https://www.bokadirekt.se/places/it-supportcenter-38474"},
+tags:["IT","digitalisering","AI","h\u00E5rdvara","licens","AI@helsingborg.se","supportcenter"]},
+
+{id:"inkopsenheten",name:"Ink\u00F6psenheten",icon:"\uD83D\uDED2",cat:"inkop",catLabel:"Ink\u00F6p",
+shortDesc:"Genomf\u00F6r upphandlingar, hanterar avtal och ger v\u00E4gledning i ink\u00F6psprocessen.",
+fullDesc:"Ink\u00F6psenheten ansvarar f\u00F6r stadens ink\u00F6psprocess \u2013 upphandlingar, avtalsuppf\u00F6ljning och v\u00E4gledning f\u00F6r h\u00E5llbara och korrekta ink\u00F6p.",
+when:["Du ska k\u00F6pa in en extern vara eller tj\u00E4nst","Du \u00E4r os\u00E4ker p\u00E5 om n\u00E5got beh\u00F6ver upphandlas enligt LOU","Du har fr\u00E5gor om ett befintligt ramavtal eller vill nyttja ett","Du beh\u00F6ver samarbeta med ett externt bolag och \u00E4r os\u00E4ker p\u00E5 formen"],
+sit:["Upphandling av konsulttj\u00E4nster eller systemleverant\u00F6r","Fr\u00E5gor om direktk\u00F6p \u00E4r till\u00E5tet","Avrop fr\u00E5n befintligt ramavtal"],
+contact:{email:"inkop@helsingborg.se"},
+tags:["upphandling","ink\u00F6p","LOU","avtal","ramavtal"]},
+
+{id:"invanarinivolvering",name:"Inv\u00E5narinvolvering",icon:"\uD83E\uDD1D",cat:"invanarinivolvering",catLabel:"Inv\u00E5narinvolvering",
+shortDesc:"Metodst\u00F6d f\u00F6r att involvera och samlyssna med inv\u00E5nare i projekt och utveckling.",
+fullDesc:"Enheten erbjuder metodst\u00F6d n\u00E4r ett projekt beh\u00F6ver samskapa med inv\u00E5nare, testa id\u00E9er med m\u00E5lgrupper eller h\u00E4mta in inv\u00E5nares perspektiv.",
+when:["Projektet beh\u00F6ver input fr\u00E5n inv\u00E5nare f\u00F6r att f\u00F6rst\u00E5 ett problem","Du ska samlyssna eller samskapa med en specifik m\u00E5lgrupp","Du beh\u00F6ver metodst\u00F6d f\u00F6r medborgardialog","Projektet testar n\u00E5got nytt i stadsmilj\u00F6n"],
+sit:["Unders\u00F6ka hur inv\u00E5nare upplever en befintlig tj\u00E4nst","Samlyssning inf\u00F6r etablering av ny stadsfunktion","Involvera specifik m\u00E5lgrupp i produktutveckling"],
+contact:{email:"involvering@helsingborg.se"},
+tags:["inv\u00E5narinvolvering","medborgardialog","samskapa","metodst\u00F6d"]},
+
+{id:"hr-slf",name:"HR p\u00E5 SLF",icon:"\uD83D\uDC65",cat:"hr",catLabel:"HR",
+shortDesc:"St\u00F6d i HR-fr\u00E5gor n\u00E4r projekt p\u00E5verkar anst\u00E4llda, arbetsvillkor eller arbetss\u00E4tt.",
+fullDesc:"HR-enheten st\u00F6ttar SLF:s chefer i fr\u00E5gor som r\u00F6r medarbetarna. Projekt som p\u00E5verkar den anst\u00E4llde ska st\u00E4mmas av med HR. R\u00F6r det medarbetare p\u00E5 annan f\u00F6rvaltning kan du h\u00F6ra av dig hit f\u00F6r att slussas vidare.",
+when:["Projektet inneb\u00E4r f\u00F6r\u00E4ndrade arbetsuppgifter, roller eller ansvar","Du testar ny teknik som p\u00E5verkar hur medarbetare arbetar","Fr\u00E5gor om MBL vid organisationsf\u00F6r\u00E4ndringar","Rekryteringsbehov eller fr\u00E5gor om anst\u00E4llningsformer"],
+sit:["AI-verktyg som ska anv\u00E4ndas av medarbetare \u2013 kr\u00E4ver HR-avst\u00E4mning","Ny roll skapas i projektet","Organisationsf\u00F6r\u00E4ndring som ber\u00F6r personalens villkor"],
+contact:{person:"Clara Nursey (HR-konsult, Innovationsst\u00F6d)"},
+tags:["HR","personal","arbets\u00E4tt","MBL","medarbetare","Clara"]},
+
+{id:"kommunikationsenheten",name:"Kommunikationsenheten",icon:"\uD83D\uDCE2",cat:"kommunikation",catLabel:"Kommunikation",
+shortDesc:"St\u00F6d i kommunikationsbehov \u2013 intran\u00E4t, sociala medier och budskap.",
+fullDesc:"Kommunikationsenheten p\u00E5 SLF leder, samordnar och utvecklar stadens kommunikation med fokus p\u00E5 styr- och st\u00F6dprocesser, medarbetare och inv\u00E5nare. E-posten kommunikation@helsingborg.se \u00E4r en v\u00E4g in \u2013 den tar emot kommunikationsbehov och kopplar ihop dig med r\u00E4tt resurs. St\u00E4m av med ansvarig kommunikat\u00F6r i teamet f\u00F6re du tar kontakt.",
+when:["Du beh\u00F6ver uppdatera eller publicera p\u00E5 intran\u00E4tet","Projektet ska kommuniceras i stadens sociala medier","Du beh\u00F6ver st\u00F6d f\u00F6r att n\u00E5 medarbetare eller inv\u00E5nare","Du ska ta fram kommunikationsmaterial eller kampanj"],
+sit:["Nyhet om ett innovationsprojekt ska publiceras internt","Inv\u00E5narkommunikation kring en ny tj\u00E4nst","Kommunikationsplan f\u00F6r ett projekt"],
+contact:{email:"kommunikation@helsingborg.se",note:"St\u00E4m av med ansvarig kommunikat\u00F6r i teamet f\u00F6re du tar kontakt"},
+tags:["kommunikation","intran\u00E4t","sociala medier","kampanj"]},
+
+{id:"kontaktcenter",name:"Helsingborg kontaktcenter",icon:"\uD83D\uDCDE",cat:"kontaktcenter",catLabel:"Kontaktcenter",
+shortDesc:"\u00D6rat mot marken \u2013 kunskap om inv\u00E5nares upplevelser och vad som inte fungerar optimalt.",
+fullDesc:"Kontaktcenter arbetar p\u00E5 uppdrag av stadens f\u00F6rvaltningar, bolag och f\u00F6rbund och hanterar hundratals uppdrag. De har unik inblick i vilka utmaningar och behov som finns hos inv\u00E5nare.",
+when:["Du beh\u00F6ver f\u00F6rst\u00E5 hur inv\u00E5nare upplever en befintlig tj\u00E4nst","Du s\u00F6ker information om en utmaning ur inv\u00E5narperspektiv","Projektet beh\u00F6ver underlag om vad som inte fungerar idag","Du vill komplettera annan inv\u00E5nardata med kontaktcenters erfarenheter"],
+sit:["Kartl\u00E4gga vanliga inv\u00E5narfr\u00E5gor inom ett visst omr\u00E5de","F\u00F6rst\u00E5 friktionspunkter i en digital tj\u00E4nst","H\u00E4mta in underlag inf\u00F6r en f\u00F6rstudie"],
+contact:{email:"lukrecija.gasparsvendsen@helsingborg.se",person:"Lukrecija Gaspar Svendsen"},
+tags:["kontaktcenter","inv\u00E5nare","synpunkter","upplevelse","utmaningar"]}
+];
+
+var CATS=[
+{id:"all",label:"Alla"},
+{id:"juridik-dataskydd",label:"Juridik & Dataskydd"},
+{id:"it-digitalisering",label:"IT & Digitalisering"},
+{id:"hr",label:"HR"},
+{id:"inkop",label:"Ink\u00F6p"},
+{id:"kommunikation",label:"Kommunikation"},
+{id:"invanarinivolvering",label:"Inv\u00E5narinvolvering"},
+{id:"kontaktcenter",label:"Kontaktcenter"}
+];
+
+var QS=[
+{id:"q1",multi:true,q:"Vad b\u00E4st beskriver det du ska g\u00F6ra?",sub:"Du kan v\u00E4lja flera alternativ.",opts:[
+{icon:"\uD83D\uDED2",label:"K\u00F6pa in n\u00E5got, upphandla eller ing\u00E5 avtal med extern akt\u00F6r",flags:{inkop:1,avtal:1}},
+{icon:"\uD83D\uDCBB",label:"Bygga, k\u00F6pa in eller anv\u00E4nda ett IT-system eller en digital tj\u00E4nst",flags:{it:1}},
+{icon:"\uD83D\uDD04",label:"Starta eller driva ett projekt, pilottest eller verksamhetsutveckling",flags:{proj:1}},
+{icon:"\uD83D\uDCE2",label:"Kommunicera n\u00E5got \u2013 internt till medarbetare eller externt",flags:{komm:1}},
+{icon:"\uD83E\uDD1D",label:"Unders\u00F6ka, involvera eller samskapa med inv\u00E5nare",flags:{inv:1}}
+]},
+{id:"q2",multi:false,q:"Kommer aktiviteten att hantera personuppgifter?",sub:"Det kan handla om uppgifter om medborgare, brukare, anst\u00E4llda eller andra personer.",opts:[
+{icon:"\u2705",label:"Ja, vi ska samla in eller behandla personuppgifter",flags:{gdpr:1}},
+{icon:"\uD83D\uDD0D",label:"Os\u00E4ker \u2013 vi kanske ber\u00F6r personuppgifter men vet inte riktigt",flags:{gdpr:1,osak:1}},
+{icon:"\u274C",label:"Nej, inga personuppgifter ber\u00F6rs",flags:{}}
+]},
+{id:"q3",multi:false,q:"P\u00E5verkas hur medarbetare arbetar?",sub:"Till exempel ny teknik, f\u00F6r\u00E4ndrade arbetsuppgifter, ny roll eller nytt ansvar.",opts:[
+{icon:"\u2705",label:"Ja, roller, teknik eller arbetsuppgifter f\u00F6r\u00E4ndras",flags:{hr:1}},
+{icon:"\u274C",label:"Nej, medarbetares arbete p\u00E5verkas inte direkt",flags:{}}
+]},
+{id:"q4",multi:false,q:"Beh\u00F6ver du involvera eller n\u00E5 ut till inv\u00E5nare?",sub:"V\u00E4lj det som st\u00E4mmer b\u00E4st.",opts:[
+{icon:"\uD83E\uDD1D",label:"Ja, inv\u00E5nare ska involveras, samlyssnas med eller samskapa",flags:{inv:1}},
+{icon:"\uD83D\uDCE3",label:"Ja, vi beh\u00F6ver kommunicera n\u00E5got till inv\u00E5nare",flags:{komm:1,ext:1}},
+{icon:"\uD83D\uDCCB",label:"Nej, det \u00E4r en intern fr\u00E5ga",flags:{}}
+]}
+];
+
+function getRecs(fl){
+  var r=[];
+  if(fl.inkop||fl.avtal){
+    r.push({id:"inkopsenheten",why:"Du ska k\u00F6pa in n\u00E5got eller ing\u00E5 avtal \u2013 ink\u00F6psenheten v\u00E4gleder dig kring upphandlingsregler och ramavtal."});
+    if(fl.avtal)r.push({id:"stadsjuridik",why:"Avtal med externa akt\u00F6rer b\u00F6r granskas juridiskt \u2013 stadsjuridik ger r\u00E5d om avtalsskrivning och kommunalr\u00E4ttsliga fr\u00E5gor."});
+  }
+  if(fl.it)r.push({id:"digitaliseringsavdelningen",why:"Nya IT-behov anm\u00E4ls via formul\u00E4ret p\u00E5 IT-portalen. AI-fr\u00E5gor? Kontakta AI@helsingborg.se direkt."});
+  if(fl.gdpr)r.push({id:"dataskyddssamordnare",why:fl.osak?"Du \u00E4r os\u00E4ker p\u00E5 om personuppgifter ber\u00F6rs \u2013 dataskyddssamordnaren hj\u00E4lper dig ta reda p\u00E5 om en DPIA beh\u00F6vs.":"Behandling av personuppgifter kr\u00E4ver st\u00F6d fr\u00E5n dataskyddssamordnaren, bland annat f\u00F6r att bed\u00F6ma om en DPIA beh\u00F6ver g\u00F6ras."});
+  if(fl.hr)r.push({id:"hr-slf",why:"Projektet p\u00E5verkar hur medarbetare arbetar \u2013 st\u00E4m alltid av med HR (Clara Nursey) innan f\u00F6r\u00E4ndringar genomf\u00F6rs."});
+  if(fl.inv){
+    r.push({id:"invanarinivolvering",why:"Inv\u00E5narinvolvering erbjuder metodst\u00F6d f\u00F6r att samlyssna, testa id\u00E9er och samskapa med inv\u00E5nare."});
+    r.push({id:"kontaktcenter",why:"Kontaktcenter har unik kunskap om inv\u00E5nares upplevelser och kan ge dig underlag om vad som inte fungerar idag."});
+  }
+  if(fl.komm&&!r.find(function(x){return x.id==="kommunikationsenheten";}))
+    r.push({id:"kommunikationsenheten",why:fl.ext?"Du beh\u00F6ver n\u00E5 ut till inv\u00E5nare \u2013 kommunikationsenheten st\u00F6ttar med kommunikationsplan och r\u00E4tt kanaler.":"Du har ett kommunikationsbehov \u2013 kommunikationsenheten hj\u00E4lper med budskap, intran\u00E4t och sociala medier."});
+  if(fl.proj&&r.length===0){
+    r.push({id:"hr-slf",why:"Projekt som f\u00F6r\u00E4ndrar arbetsuppgifter eller skapar nya roller kr\u00E4ver HR-avst\u00E4mning."});
+    r.push({id:"stadsjuridik",why:"Projekt med externa samarbeten eller avtal b\u00F6r st\u00E4mmas av juridiskt."});
+  }
+  var seen={};return r.filter(function(x){if(seen[x.id])return false;seen[x.id]=1;return true;});
+}
+
+function bdg(f){
+  var c=CC[f.cat]||{bg:"#f3f4f6",tx:"#374151"};
+  return '<span class="bdg" style="background:'+c.bg+';color:'+c.tx+'">'+f.catLabel+'</span>';
+}
+function cont(c){
+  var p=[];
+  if(c.person)p.push(c.person);
+  if(c.email)p.push('<a href="mailto:'+c.email+'">'+c.email+'</a>');
+  if(c.url)p.push('<a href="'+c.url+'" target="_blank">'+(c.urlLabel||"Till intran\u00E4tsidan")+'</a>');
+  if(c.note)p.push('<em>'+c.note+'</em>');
+  if(c.support)p.push(c.support);
+  if(c.supportUrl)p.push('<a href="'+c.supportUrl+'" target="_blank">'+c.supportUrl+'</a>');
+  if(c.supportBook)p.push('<a href="'+c.supportBook+'" target="_blank">Boka besök Drottninggatan 14</a>');
+  return p.join(" &bull; ");
+}
+
+var aTab="overview",aCat="all",sCrd=null,fAns={},fStep=0,fFl={};
+
+// Wire up tabs using addEventListener - no inline string args needed
+document.getElementById("t0").addEventListener("click",function(){setTab("overview");});
+document.getElementById("t1").addEventListener("click",function(){setTab("flow");});
+document.getElementById("bhero").addEventListener("click",function(){setTab("flow");});
+document.getElementById("SI").addEventListener("input",rCards);
+
+function setTab(t){
+  aTab=t;
+  document.getElementById("OP").style.display=t==="overview"?"block":"none";
+  document.getElementById("FP").style.display=t==="flow"?"block":"none";
+  document.getElementById("t0").className="tab"+(t==="overview"?" on":"");
+  document.getElementById("t1").className="tab"+(t==="flow"?" on":"");
+  if(t==="flow"){fAns={};fStep=0;fFl={};rFlow();}
+  if(t==="overview"){sCrd=null;rCards();}
+}
+
+function rFilters(){
+  var el=document.getElementById("FILT");
+  el.innerHTML="";
+  CATS.forEach(function(c){
+    var b=document.createElement("button");
+    b.type="button";b.className="fb"+(aCat===c.id?" on":"");
+    b.textContent=c.label;
+    b.addEventListener("click",function(){aCat=c.id;sCrd=null;rFilters();rCards();});
+    el.appendChild(b);
+  });
+}
+
+function gFilt(){
+  var q=(document.getElementById("SI").value||"").toLowerCase();
+  return FNS.filter(function(f){
+    if(aCat!=="all"&&f.cat!==aCat)return false;
+    if(!q)return true;
+    return [f.name,f.shortDesc,f.fullDesc].concat(f.tags,f.sit,f.when)
+      .some(function(s){return s.toLowerCase().indexOf(q)>-1;});
+  });
+}
+
+function rCards(){
+  var area=document.getElementById("CA");
+  if(sCrd){
+    var f=FNS.find(function(x){return x.id===sCrd;});
+    area.innerHTML=dHtml(f);
+    area.querySelector(".bb").addEventListener("click",function(){sCrd=null;rCards();});
+    return;
+  }
+  var fl=gFilt();
+  if(!fl.length){area.innerHTML='<div class="empty">Inga funktioner matchar din s\u00F6kning.</div>';return;}
+  area.innerHTML='<div class="grid"></div>';
+  var grid=area.querySelector(".grid");
+  fl.forEach(function(f){
+    var d=document.createElement("div");
+    d.className="card";
+    d.innerHTML='<div class="ctop"><div class="ico" style="background:'+(IB[f.cat]||"#f3f4f6")+'">'+f.icon+'</div><div class="ctitle">'+f.name+'</div></div><div class="cdesc">'+f.shortDesc+'</div>'+bdg(f)+'<button type="button" class="bmore">L\u00E4s mer &rarr;</button>';
+    d.addEventListener("click",function(){sCrd=f.id;rCards();});
+    grid.appendChild(d);
+  });
+}
+
+function dHtml(f){
+  var rows=[];
+  if(f.contact.person)rows.push({l:"Person",v:f.contact.person});
+  if(f.contact.email)rows.push({l:"E-post",v:'<a href="mailto:'+f.contact.email+'">'+f.contact.email+'</a>'});
+  if(f.contact.url)rows.push({l:"L\u00E4nk",v:'<a href="'+f.contact.url+'" target="_blank">'+(f.contact.urlLabel||f.contact.url)+'</a>'});
+  if(f.contact.note)rows.push({l:"Notera",v:f.contact.note});
+  if(f.contact.support)rows.push({l:"Support",v:f.contact.support});
+  if(f.contact.supportUrl)rows.push({l:"IT-portalen",v:'<a href="'+f.contact.supportUrl+'" target="_blank">'+f.contact.supportUrl+'</a>'});
+  if(f.contact.supportBook)rows.push({l:"Boka bes\\u00F6k",v:'<a href="'+f.contact.supportBook+'" target="_blank">Drottninggatan 14, v\\u00E5n 3 (08.00\\u201316.00)</a>'});
+  if(f.contact.extra)f.contact.extra.forEach(function(e){var parts=e.split(" | ");if(parts.length===2){rows.push({l:"",v:'<a href="'+parts[1]+'" target="_blank">'+parts[0]+'</a>'});}else if(e.indexOf("http")===0){rows.push({l:"",v:'<a href="'+e+'" target="_blank">'+e+'</a>'});}else{rows.push({l:"",v:e});}});
+  var ch=rows.map(function(r){return '<div class="cr"><span class="cl">'+r.l+'</span><span class="cv">'+r.v+'</span></div>';}).join("");
+  return '<button type="button" class="bb">&larr; Tillbaka till alla</button>'+
+    '<div class="det"><div class="dtop"><div class="dico" style="background:'+(IB[f.cat]||"#f3f4f6")+'">'+f.icon+'</div>'+
+    '<div><div class="dtitle">'+f.name+'</div>'+bdg(f)+'</div></div>'+
+    '<div class="ddesc">'+f.fullDesc+'</div>'+
+    '<div class="sl">N\u00E4r ska du kontakta dem?</div>'+
+    '<ul class="ck">'+f.when.map(function(w){return"<li>"+w+"</li>";}).join("")+'</ul>'+
+    '<div class="sl">Typiska situationer</div>'+
+    '<ul class="sk">'+f.sit.map(function(s){return"<li>"+s+"</li>";}).join("")+'</ul>'+
+    '<div class="sl">Kontakt</div><div class="cb">'+ch+'</div></div>';
+}
+
+function rFlow(){
+  var el=document.getElementById("FC");
+  if(fStep>=QS.length){showRes();return;}
+  var q=QS[fStep];var isM=q.multi;
+  var sel=fAns[q.id]||(isM?[]:undefined);
+  var ok=isM?(sel.length>0):(sel!==undefined);
+  var dots=QS.map(function(_,i){return'<div class="ps'+(i<fStep?" done":i===fStep?" act":"")+'"></div>';}).join("");
+  var opts=q.opts.map(function(o,i){
+    var s=isM?(sel.indexOf(i)>-1):(sel===i);
+    var ind=isM?('<div class="fc">'+(s?"&#10003;":"")+"</div>"):'<div class="fr"></div>';
+    return '<button type="button" class="fo'+(s?" on":"")+'" onclick="selOpt('+i+')">'
+      +'<span class="fi">'+o.icon+'</span><span class="ft">'+o.label+"</span>"+ind+"</button>";
+  }).join("");
+  el.innerHTML=
+    '<div class="pb">'+dots+'<span class="pl">Fråga '+(fStep+1)+" av "+QS.length+"</span></div>"
+    +'<div class="fq">'+q.q+"</div>"
+    +'<div class="fs">'+q.sub+"</div>"
+    +(isM?'<div class="mh">&#9745; Välj ett eller flera alternativ</div>':"")
+    +'<div class="fop">'+opts+"</div>"
+    +'<div class="fnv">'
+    +'<button type="button" class="bs" onclick="gBack()"'+(fStep===0?' style="visibility:hidden"':"")+'>&#8592; Föregående</button>'
+    +'<button type="button" class="bp" onclick="gNext()"'+(ok?"":" disabled")+'>Nästa &#8594;</button>'
+    +"</div>";
+  el.scrollIntoView({block:"start",behavior:"instant"});
+  window.scrollBy(0,-20);
+}
+
+function selOpt(i){
+  var q=QS[fStep];
+  if(q.multi){
+    if(!fAns[q.id])fAns[q.id]=[];
+    var a=fAns[q.id];var idx=a.indexOf(i);
+    if(idx>-1){a.splice(idx,1);Object.keys(q.opts[i].flags).forEach(function(k){delete fFl[k];});}
+    else{a.push(i);Object.assign(fFl,q.opts[i].flags);}
+  } else {
+    if(fAns[q.id]!==undefined)Object.keys(q.opts[fAns[q.id]].flags).forEach(function(k){delete fFl[k];});
+    fAns[q.id]=i;Object.assign(fFl,q.opts[i].flags);
+  }
+  rFlow();
+}
+
+function gNext(){
+  var q=QS[fStep];var s=fAns[q.id];
+  if(q.multi?(!(s&&s.length>0)):s===undefined)return;
+  fStep++;if(fStep>=QS.length)showRes();else rFlow();
+}
+
+function gBack(){
+  if(fStep===0)return;
+  var p=QS[fStep-1];var ps=fAns[p.id];
+  if(p.multi)(ps||[]).forEach(function(i){Object.keys(p.opts[i].flags).forEach(function(k){delete fFl[k];});});
+  else if(ps!==undefined)Object.keys(p.opts[ps].flags).forEach(function(k){delete fFl[k];});
+  delete fAns[p.id];fStep--;rFlow();
+}
+
+function showRes(){
+  var el=document.getElementById("FC");
+  var recs=getRecs(fFl);
+  var chips=Object.keys(fAns).map(function(qid){
+    var val=fAns[qid];var q=QS.find(function(x){return x.id===qid;});if(!q)return"";
+    if(q.multi)return(val||[]).map(function(i){return'<span class="ch">'+q.opts[i].label.split(",")[0]+"</span>";}).join("");
+    return'<span class="ch">'+q.opts[val].label.split(",")[0]+"</span>";
+  }).join("");
+  var rh="";
+  if(!recs.length){rh='<p style="color:var(--t2);padding:1rem 0">Vi hittade ingen specifik match \u2013 g\u00E5 till \u00F6versikten och s\u00F6k p\u00E5 ditt \u00E4mne.</p>';}
+  else{rh=recs.map(function(r){
+    var f=FNS.find(function(x){return x.id===r.id;});if(!f)return"";
+    var c=CC[f.cat]||{bg:"#f3f4f6",tx:"#374151"};
+    return'<div class="rc" data-id="'+f.id+'"><div class="rt"><div class="ico" style="background:'+(IB[f.cat]||"#f3f4f6")+';width:34px;height:34px;font-size:15px">'+f.icon+'</div>'+
+      '<div><div class="rn">'+f.name+'</div><span class="bdg" style="background:'+c.bg+';color:'+c.tx+';font-size:11px">'+f.catLabel+'</span></div></div>'+
+      '<div class="rw">'+r.why+'</div><div class="rco">'+cont(f.contact)+"</div></div>";
+  }).join("");}
+  el.innerHTML='<div class="rh"><h2>'+(recs.length>1?recs.length+" funktioner rekommenderas":"Rekommenderad funktion")+'</h2><p style="margin-top:4px">Baserat p\u00E5 dina svar.</p></div>'+
+    '<div class="chs">'+chips+"</div>"+rh+
+    '<div class="ra"><button type="button" class="bp" id="BALL">Visa alla funktioner</button><button type="button" class="bs" id="BRESET">B\u00F6rja om</button></div>';
+  document.getElementById("BALL").addEventListener("click",function(){setTab("overview");});
+  document.getElementById("BRESET").addEventListener("click",function(){fAns={};fStep=0;fFl={};rFlow();});
+  el.querySelectorAll(".rc").forEach(function(d){
+    d.addEventListener("click",function(){setTab("overview");sCrd=d.getAttribute("data-id");rCards();});
+  });
+}
+
+rFilters();
+rCards();
+
+</script></body></html>
